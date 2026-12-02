@@ -1,0 +1,259 @@
+@import "tailwindcss";
+
+:root {
+  --cartex-white: #ffffff;
+  --cartex-surface: #f4f6f8;
+  --cartex-navy: #0f2942;
+  --cartex-navy-soft: rgba(15, 41, 66, 0.72);
+  --cartex-navy-border: rgba(15, 41, 66, 0.12);
+  --cartex-orange: #c87d28;
+  --cartex-orange-hover: #b36c1d;
+  --cartex-error: #b91c1c;
+  --cartex-error-bg: #fef2f2;
+  --header-height: 5.25rem;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--cartex-white);
+  color: var(--cartex-navy);
+  font-family: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-heading {
+  font-family: var(--font-manrope), var(--font-inter), system-ui, sans-serif;
+}
+
+/* Visually hidden utility keeping content accessible to screen readers */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--cartex-navy);
+  color: var(--cartex-white);
+  font-weight: 600;
+  border-radius: 0.5rem;
+  outline: 3px solid var(--cartex-orange);
+  outline-offset: 2px;
+}
+
+/* Accessible focus rings */
+:where(a:any-link, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--cartex-orange);
+  outline-offset: 2px;
+}
+
+/* State-aware sticky header wrapper */
+.site-header-shell {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  container-type: scroll-state;
+  container-name: site-header;
+}
+
+.site-header-bar {
+  background-color: var(--cartex-white);
+  border-bottom: 1px solid rgba(15, 41, 66, 0.08);
+  transition: box-shadow 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.site-header-inner {
+  padding-block: 0.9rem;
+  transition: padding-block 0.25s ease;
+}
+
+@container site-header scroll-state(stuck: top) {
+  .site-header-bar {
+    box-shadow: 0 10px 30px -12px rgba(15, 41, 66, 0.18);
+    border-bottom-color: rgba(15, 41, 66, 0.14);
+  }
+
+  .site-header-inner {
+    padding-block: 0.6rem;
+  }
+}
+
+/* IntersectionObserver fallback for browsers without container scroll-state */
+.site-header-shell.is-stuck .site-header-bar {
+  box-shadow: 0 10px 30px -12px rgba(15, 41, 66, 0.18);
+  border-bottom-color: rgba(15, 41, 66, 0.14);
+}
+
+.site-header-shell.is-stuck .site-header-inner {
+  padding-block: 0.6rem;
+}
+
+/* Native popover mobile menu transition */
+.mobile-nav-popover[popover] {
+  position: fixed;
+  inset: auto;
+  inset-block-start: 4.5rem;
+  inset-inline-end: 1rem;
+  inline-size: min(88dvw, 22rem);
+  max-block-size: calc(100dvh - 6rem);
+  overflow-y: auto;
+  margin: 0;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(15, 41, 66, 0.12);
+  background-color: var(--cartex-white);
+  box-shadow: 0 24px 48px -12px rgba(15, 41, 66, 0.28);
+}
+
+.mobile-nav-popover[popover]::backdrop {
+  background-color: rgba(15, 41, 66, 0.4);
+}
+
+@supports not selector(:popover-open) {
+  [popover]:not(.\:popover-open) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mobile-nav-popover[popover] {
+    opacity: 0;
+    translate: 0 -8px;
+    transition:
+      opacity 0.2s ease-out,
+      translate 0.2s ease-out,
+      display 0.2s ease-out,
+      overlay 0.2s ease-out;
+    transition-behavior: allow-discrete;
+  }
+
+  .mobile-nav-popover[popover]:is(:popover-open, .\:popover-open) {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  @starting-style {
+    .mobile-nav-popover[popover]:is(:popover-open, .\:popover-open) {
+      opacity: 0;
+      translate: 0 -8px;
+    }
+  }
+}
+
+/* Form controls: >=1rem prevents iOS zoom, 48px min-height for touch */
+@layer components {
+  .cartex-field-control {
+    font: inherit;
+    font-size: max(1rem, 0.9375rem);
+    min-height: 48px;
+    width: 100%;
+    border-radius: 0.5rem;
+    border: 1px solid rgba(15, 41, 66, 0.22);
+    background-color: var(--cartex-white);
+    color: var(--cartex-navy);
+    padding: 0.65rem 0.875rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  }
+}
+
+.cartex-field-control::placeholder {
+  color: rgba(15, 41, 66, 0.45);
+}
+
+.cartex-field-control:focus {
+  border-color: var(--cartex-navy);
+}
+
+textarea.cartex-field-control {
+  min-height: 96px;
+  resize: vertical;
+}
+
+@media (pointer: coarse) {
+  .cartex-field-control {
+    min-height: 52px;
+  }
+}
+
+/* Validate after interaction (:user-invalid + fallback) */
+.cartex-field-control:is(:user-invalid, .user-invalid-fallback, [data-server-invalid="true"]) {
+  border-color: var(--cartex-error);
+  background-color: var(--cartex-error-bg);
+}
+
+.cartex-error-msg {
+  display: none;
+  color: var(--cartex-error);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  margin-top: 0.35rem;
+  align-items: flex-start;
+  gap: 0.35rem;
+}
+
+.cartex-field-group:has(.cartex-field-control:is(:user-invalid, .user-invalid-fallback, [data-server-invalid="true"]))
+  .cartex-error-msg,
+.cartex-error-msg[data-visible="true"] {
+  display: flex;
+}
+
+/* Subtle route dash animation for India logistics map (no-preference only) */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes routeDashFlow {
+    from {
+      stroke-dashoffset: 36;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  .route-flow-line {
+    stroke-dasharray: 6 6;
+    animation: routeDashFlow 2.8s linear infinite;
+  }
+
+  @keyframes hubPulse {
+    0%,
+    100% {
+      transform: scale(1);
+      opacity: 0.75;
+    }
+    50% {
+      transform: scale(1.6);
+      opacity: 0.15;
+    }
+  }
+
+  .hub-ping-ring {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: hubPulse 2.6s ease-in-out infinite;
+  }
+}

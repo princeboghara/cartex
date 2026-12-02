@@ -1,0 +1,28 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# Next.js build & types
+/.next/
+/out/
+/build
+next-env.d.ts
+tsconfig.tsbuildinfo
+
+# Local SQLite database runtime files
+/data/*.db
+/data/*.db-shm
+/data/*.db-wal
+!/data/.gitkeep
+
+# Environment files
+.env
+.env*.local
+
+# Logs & OS files
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+.DS_Store
+Thumbs.db
